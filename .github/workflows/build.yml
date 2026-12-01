@@ -1,0 +1,22 @@
+name: Build Geode Mod (iOS)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: given
+          cli: v4.0.2
+          target: iOS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quartz-renderer-ios
+          path: ${{ steps.build.outputs.build-output }}

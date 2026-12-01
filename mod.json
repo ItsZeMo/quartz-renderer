@@ -1,0 +1,224 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "ios": "2.2091"
+  },
+  "id": "zemo.quartz-renderer",
+  "name": "Quartz Renderer",
+  "version": "v0.2.0",
+  "developer": "zemo",
+  "description": "Internal frame-perfect video renderer for iOS, ported from the Silicate bot. Works with macros from any bot.",
+  "links": {
+    "source": "https://github.com/ItsZeMo/quartz-renderer"
+  },
+  "tags": ["utility", "offline", "enhancement"],
+  "settings": {
+    "video-title": {
+      "type": "title",
+      "name": "Video"
+    },
+    "width": {
+      "type": "int",
+      "name": "Width",
+      "description": "Output video width in pixels.",
+      "default": 1920,
+      "min": 16,
+      "max": 7680,
+      "control": {
+        "slider": false,
+        "arrow-step": 16,
+        "big-arrows": true,
+        "big-arrow-step": 160
+      }
+    },
+    "height": {
+      "type": "int",
+      "name": "Height",
+      "description": "Output video height in pixels.",
+      "default": 1080,
+      "min": 16,
+      "max": 4320,
+      "control": {
+        "slider": false,
+        "arrow-step": 16,
+        "big-arrows": true,
+        "big-arrow-step": 90
+      }
+    },
+    "fps": {
+      "type": "int",
+      "name": "FPS",
+      "description": "Frames per second of the video. The game is advanced by exactly 1/FPS seconds per video frame.",
+      "default": 60,
+      "min": 1,
+      "max": 240,
+      "control": {
+        "slider": false,
+        "big-arrows": true,
+        "big-arrow-step": 30
+      }
+    },
+    "bitrate": {
+      "type": "float",
+      "name": "Bitrate (Mbps)",
+      "description": "Average video bitrate in megabits per second.",
+      "default": 30.0,
+      "min": 1.0,
+      "max": 200.0,
+      "control": {
+        "slider": false,
+        "arrow-step": 1.0,
+        "big-arrows": true,
+        "big-arrow-step": 10.0
+      }
+    },
+    "codec": {
+      "type": "string",
+      "name": "Codec",
+      "description": "Hardware video encoder. H.264 plays everywhere; HEVC gives smaller files at the same quality.",
+      "default": "H.264",
+      "one-of": ["H.264", "HEVC"]
+    },
+    "container": {
+      "type": "string",
+      "name": "Container",
+      "description": "Output file format.",
+      "default": "mp4",
+      "one-of": ["mp4", "mov"]
+    },
+    "audio-title": {
+      "type": "title",
+      "name": "Audio"
+    },
+    "music-volume": {
+      "type": "float",
+      "name": "Music Volume",
+      "description": "Music volume used while rendering (your normal volume is restored afterwards).",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "control": {
+        "slider-step": 0.05,
+        "arrow-step": 0.05
+      }
+    },
+    "sfx-volume": {
+      "type": "float",
+      "name": "SFX Volume",
+      "description": "Sound effect volume used while rendering (your normal volume is restored afterwards).",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "control": {
+        "slider-step": 0.05,
+        "arrow-step": 0.05
+      }
+    },
+    "audio-preview": {
+      "type": "bool",
+      "name": "Audio Preview",
+      "description": "Play the recorded audio through the speakers while rendering. The game itself is muted while it renders.",
+      "default": false
+    },
+    "timing-title": {
+      "type": "title",
+      "name": "Timing"
+    },
+    "fade-in": {
+      "type": "float",
+      "name": "Fade In (s)",
+      "description": "Fade the video and audio in from black over this many seconds. 0 disables.",
+      "default": 1.5,
+      "min": 0.0,
+      "max": 30.0,
+      "control": {
+        "slider": false,
+        "arrow-step": 0.5
+      }
+    },
+    "fade-out": {
+      "type": "float",
+      "name": "Fade Out (s)",
+      "description": "Fade out over the last seconds of the after-end time. Must not exceed the after-end time.",
+      "default": 1.5,
+      "min": 0.0,
+      "max": 30.0,
+      "control": {
+        "slider": false,
+        "arrow-step": 0.5
+      }
+    },
+    "after-end": {
+      "type": "float",
+      "name": "After End (s)",
+      "description": "Keep recording this many seconds after the level is completed.",
+      "default": 5.0,
+      "min": 0.0,
+      "max": 60.0,
+      "control": {
+        "slider": false,
+        "arrow-step": 0.5
+      }
+    },
+    "stop-on-complete": {
+      "type": "bool",
+      "name": "Stop On Level Complete",
+      "description": "Stop the render automatically after the level is completed (plus the after-end time). Turn off to keep recording until you press Stop, for example for macros that span several attempts.",
+      "default": true
+    },
+    "record-before-start": {
+      "type": "bool",
+      "name": "Record Before Start",
+      "description": "Start recording on the very first frame of the attempt instead of when the level starts moving.",
+      "default": false
+    },
+    "lock-delta": {
+      "type": "bool",
+      "name": "Lock Render Delta",
+      "description": "Advance the game by exactly 1/FPS per video frame even if another mod (for example a bot's speedhack) changes the frame time. Keep this on unless you know what you are doing.",
+      "default": true
+    },
+    "output-title": {
+      "type": "title",
+      "name": "Output"
+    },
+    "auto-video-name": {
+      "type": "bool",
+      "name": "Auto Video Name",
+      "description": "Name videos with the template below instead of the fixed name.",
+      "default": true
+    },
+    "video-name-template": {
+      "type": "string",
+      "name": "Video Name Template",
+      "description": "Available tags: %name% (level name), %id% (level ID), %creator% (creator name), %difficulty% (difficulty), %rand% (random number).",
+      "default": "%name%_%rand%",
+      "enable-if": "auto-video-name"
+    },
+    "video-name": {
+      "type": "string",
+      "name": "Video Name",
+      "description": "Fixed file name used when Auto Video Name is off (an existing file is overwritten).",
+      "default": "output",
+      "enable-if": "!auto-video-name"
+    },
+    "auto-exit-level": {
+      "type": "bool",
+      "name": "Auto Exit On Finish",
+      "description": "Leave the level automatically when a render finishes.",
+      "default": false
+    },
+    "share-when-done": {
+      "type": "bool",
+      "name": "Share When Done",
+      "description": "Open the iOS share sheet (Save to Files, AirDrop, ...) when a render finishes.",
+      "default": true
+    },
+    "show-preview": {
+      "type": "bool",
+      "name": "Show Preview",
+      "description": "Show the frames being rendered on screen. Turning this off makes rendering slightly faster.",
+      "default": true
+    }
+  }
+}
