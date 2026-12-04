@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Quartz Renderer Logo">
+  <title>Quartz Renderer</title>
+  <defs>
+    <clipPath id="tile">
+      <rect x="8" y="8" width="496" height="496" rx="96" ry="96"/>
+    </clipPath>
+    <radialGradient id="bg" cx="50%" cy="46%" r="64%">
+      <stop offset="0%" stop-color="#1B223C"/>
+      <stop offset="56%" stop-color="#101424"/>
+      <stop offset="100%" stop-color="#080A11"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7B9BFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7B9BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCEAFF" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#8FA8FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6F86E8" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="rec-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5050" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF5050" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DDEAFF"/>
+    </linearGradient>
+    <linearGradient id="f-tr" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#E2EEFF"/>
+      <stop offset="100%" stop-color="#8BB4FF"/>
+    </linearGradient>
+    <linearGradient id="f-l" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CDE0FF"/>
+      <stop offset="100%" stop-color="#8D98FA"/>
+    </linearGradient>
+    <linearGradient id="f-r" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6F90F6"/>
+      <stop offset="100%" stop-color="#485AC2"/>
+    </linearGradient>
+    <linearGradient id="f-bl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A82F0"/>
+      <stop offset="100%" stop-color="#4E49AA"/>
+    </linearGradient>
+    <linearGradient id="f-br" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5968CE"/>
+      <stop offset="100%" stop-color="#313B8C"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <!-- Dark obsidian tile backdrop -->
+    <rect x="8" y="8" width="496" height="496" fill="url(#bg)"/>
+    <circle cx="256" cy="256" r="210" fill="url(#aura)"/>
+
+    <!-- Viewfinder frame brackets -->
+    <g fill="none" stroke="#CFE0FF" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 130 V84 H130"/>
+      <path d="M382 84 H428 V130"/>
+      <path d="M428 382 V428 H382"/>
+      <path d="M130 428 H84 V382"/>
+    </g>
+
+    <!-- REC status dot (#FF5050 matching RenderPopup.cpp) -->
+    <circle cx="390" cy="122" r="30" fill="url(#rec-glow)"/>
+    <circle cx="390" cy="122" r="13.5" fill="#FF5050"/>
+
+    <!-- Seamless backing under internal facet ridges -->
+    <path d="M256 97 L367 170.5 V341.5 L256 415 L145 341.5 V170.5 Z M221 198.5 L320.5 256 L221 313.5 Z" fill-rule="evenodd" fill="#6F86E8"/>
+
+    <!-- Double-terminated hexagonal Quartz crystal facets converging on Play cutout -->
+    <g>
+      <polygon points="256,96 222,200 144,170" fill="url(#f-tl)"/>
+      <polygon points="256,96 368,170 319,256 222,200" fill="url(#f-tr)"/>
+      <polygon points="144,170 222,200 222,312 144,342" fill="url(#f-l)"/>
+      <polygon points="368,170 368,342 319,256" fill="url(#f-r)"/>
+      <polygon points="144,342 222,312 256,416" fill="url(#f-bl)"/>
+      <polygon points="319,256 368,342 256,416 222,312" fill="url(#f-br)"/>
+      <path d="M256 96 L222 200 L144 170" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Crisp glass rim so dark obsidian tile stands out cleanly in Geode's UI -->
+  <rect x="10.5" y="10.5" width="491" height="491" rx="93.5" ry="93.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+</svg>
